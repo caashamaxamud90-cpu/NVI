@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nvi-black: #0a0c10;
+  --nvi-blue: #1b6bff;
+  --nvi-snow: #f7f9fc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--nvi-snow);
+  color: var(--nvi-black);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #1b6bff;
+  color: #fff;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-nvi-blue px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-nvi-blue-dark disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-nvi-slate/20 bg-white px-5 py-2.5 text-sm font-semibold text-nvi-black transition hover:border-nvi-blue hover:text-nvi-blue disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium text-nvi-muted transition hover:bg-nvi-mist hover:text-nvi-black;
+  }
+
+  .input-field {
+    @apply w-full rounded-md border border-nvi-slate/15 bg-white px-3.5 py-2.5 text-sm text-nvi-black outline-none transition placeholder:text-nvi-muted/70 focus:border-nvi-blue focus:ring-2 focus:ring-nvi-blue/20;
+  }
+
+  .section-pad {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .page-title {
+    @apply font-display text-4xl tracking-tight text-nvi-black sm:text-5xl;
+  }
+}
+
+/* Admin chart container */
+.recharts-wrapper {
+  font-family: 'DM Sans', sans-serif !important;
+}
+
+/* Extra motion */
+@keyframes floatY {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes softPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+.animate-float {
+  animation: floatY 3.5s ease-in-out infinite;
+}
+
+.animate-soft-pulse {
+  animation: softPulse 2.8s ease-in-out infinite;
+}
+
+.animate-kenburns {
+  animation: kenBurns 18s ease-in-out infinite alternate;
+}
+
+.video-chip {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+
+.video-chip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(10, 12, 16, 0.75));
+  pointer-events: none;
+}
+
